@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F2F5F3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F1613" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#233358" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141C33" media="(prefers-color-scheme: dark)">
 <meta name="description" content="كناشة لتدوين الفوائد من القرآن واللغة والفقه والشعر، مع بحث وتصفية بحسب الموضوع.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -17,17 +17,17 @@
 <style>
   /* Layout: one reading column. Composer on top, topic chips under the search box, then entries as separate cards in newest-first order. */
   :root {
-    --bg: #F2F5F3;
+    --bg: #F4F0E4;
     --surface: #FFFFFF;
-    --fg: #17201C;
-    --muted: #5B6B64;
-    --line: #D5DDD8;
-    --accent: #1E6B58;
+    --fg: #1B2540;
+    --muted: #5F6781;
+    --line: #DDD5BF;
+    --accent: #243A6B;
     --accent-ink: #FFFFFF;
-    --accent-soft: #DCEBE5;
+    --accent-soft: #E3E7F2;
     --danger: #A63D2F;
     --t0: #2F5D9E;
-    --t1: #8A5A00;
+    --t1: #8C4F1E;
     --t2: #6B4C9A;
     --t3: #A5395B;
     --t4: #4E7418;
@@ -38,15 +38,15 @@
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #0F1613; --surface: #17211D; --fg: #E6EEE9; --muted: #96A8A0; --line: #2A3832;
-      --accent: #5CC2A5; --accent-ink: #08140F; --accent-soft: #1F3A31; --danger: #E58A7B;
+      --bg: #0E1424; --surface: #18213A; --fg: #ECE8DA; --muted: #9AA3BF; --line: #2B3656;
+      --accent: #D9B35A; --accent-ink: #1A1405; --accent-soft: #2A3355; --danger: #E58A7B;
       --t0: #7FA8E6; --t1: #D9A441; --t2: #B79BE0; --t3: #E98AA8; --t4: #A3CC62; --t5: #62C4DC; --t6: #9DB0BB;
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #0F1613; --surface: #17211D; --fg: #E6EEE9; --muted: #96A8A0; --line: #2A3832;
-    --accent: #5CC2A5; --accent-ink: #08140F; --accent-soft: #1F3A31; --danger: #E58A7B;
+    --bg: #0E1424; --surface: #18213A; --fg: #ECE8DA; --muted: #9AA3BF; --line: #2B3656;
+    --accent: #D9B35A; --accent-ink: #1A1405; --accent-soft: #2A3355; --danger: #E58A7B;
     --t0: #7FA8E6; --t1: #D9A441; --t2: #B79BE0; --t3: #E98AA8; --t4: #A3CC62; --t5: #62C4DC; --t6: #9DB0BB;
     color-scheme: dark;
   }
@@ -256,18 +256,46 @@
 </style>
 <style>
   html { background: var(--bg); }
-  body { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body { padding-bottom: env(safe-area-inset-bottom, 0px); }
   .local-note .clear { color: var(--accent); font-size: 0.85rem; text-decoration: underline; padding: 4px 6px; }
+</style>
+<style>
+  :root { --band: #233358; --band-ink: #F6F0DC; --gold: #E3BE6A; --brown: #8E4F1F; --on-brown: #FFFFFF; --star: #C48A12; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --band: #141C33; --band-ink: #ECE8DA; --brown: #C98A57; --on-brown: #1A1005; --star: #E3BE6A; }
+  }
+  :root[data-theme="dark"] { --band: #141C33; --band-ink: #ECE8DA; --brown: #C98A57; --on-brown: #1A1005; --star: #E3BE6A; }
+
+  .top { background: var(--band); color: var(--band-ink); padding-top: calc(env(safe-area-inset-top, 0px) + 20px); padding-bottom: 18px; }
+  .top-in {
+    max-width: 720px; margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .top .head { margin-bottom: 14px; }
+  .top h1 { color: var(--gold); }
+  .top .sub, .top .local-note { color: color-mix(in srgb, var(--band-ink) 78%, transparent); }
+  .top .local-note .clear { color: var(--gold); }
+  .top .search { background: var(--surface); color: var(--fg); border-color: transparent; }
+  .top .search:focus-within { border-color: var(--gold); }
+  .btn.primary { background: var(--brown); border-color: var(--brown); color: var(--on-brown); }
+  .icon-btn.on { color: var(--star); }
 </style>
 </head>
 <body>
-<div class="wrap" dir="rtl" lang="ar">
-  <header class="head">
+<header class="top"><div class="top-in">
+  <div class="head">
     <h1>كناشة الفوائد</h1>
     <p class="sub" id="count">جارٍ التحميل…</p>
     <p class="local-note" id="local-note" hidden>الفوائد محفوظة على هذا الجهاز فقط.</p>
-  </header>
-
+  </div>
+  <div class="search" role="search">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+    <input id="f-search" type="search" placeholder="ابحث بكلمة من الفائدة" aria-label="بحث في الفوائد" enterkeyhint="search">
+    <button class="clear" type="button" id="clear-search" hidden>مسح</button>
+  </div>
+</div></header>
+<div class="wrap" dir="rtl" lang="ar">
   <form class="composer" id="composer" autocomplete="off">
     <p class="composer-title" id="composer-title" hidden>تعديل الفائدة</p>
     <textarea id="f-text" rows="2" maxlength="4000" placeholder="اكتب فائدة سمعتها أو قرأتها…" aria-label="نص الفائدة"></textarea>
@@ -293,12 +321,6 @@
       </div>
     </div>
   </form>
-
-  <div class="search" role="search">
-    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
-    <input id="f-search" type="search" placeholder="ابحث في النص أو المصدر أو الكلمات المفتاحية" aria-label="بحث في الفوائد" enterkeyhint="search">
-    <button class="clear" type="button" id="clear-search" hidden>مسح</button>
-  </div>
 
   <div class="chips" id="chips" role="group" aria-label="الموضوعات"></div>
 
